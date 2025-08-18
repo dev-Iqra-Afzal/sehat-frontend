@@ -1,14 +1,13 @@
-// services/bloodSources.js
+// services/ngoSources.js
 import axios from 'axios';
-
-const BASE_URL = 'http://127.0.0.1:8005'; // or your backend URL
+import { getApiUrl } from '../utils/api';
 
 export const fetchNgoSources = async (location) => {
   try {
-    const response = await axios.get(`${BASE_URL}/ngo/${location}`);
+    const response = await axios.get(getApiUrl(`/ngo/${location}`));
     return response.data;
   } catch (error) {
-    console.error('Error fetching ngo sources:', error.response?.data || error.message);
-    throw error.response?.data || { message: 'Failed to fetch sources' };
+    console.error('Error fetching NGO sources:', error.response?.data || error.message);
+    throw error.response?.data || { message: 'Failed to fetch NGO sources' };
   }
 };

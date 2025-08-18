@@ -1,6 +1,5 @@
 import axios from 'axios';
-
-const BASE_URL = 'http://127.0.0.1:8001'; // replace with your real URL
+import { getApiUrl, getAuthFetchOptions } from '../utils/api';
 
 export const loginUser = async (username, password) => {
     const form = new URLSearchParams();
@@ -8,7 +7,7 @@ export const loginUser = async (username, password) => {
     form.append('password', password);
   
     try {
-      const response = await axios.post(`${BASE_URL}/login`, form, {
+      const response = await axios.post(getApiUrl('/auth/login'), form, {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
         },
@@ -19,27 +18,33 @@ export const loginUser = async (username, password) => {
       console.error('Login error details:', error.response?.data?.detail || error.message);
       throw error.response?.data || { message: 'Login failed' };
     }
-  };
+};
 
 export const registerUser = async (name, username, email, password, role, hospitalName = '') => {
-  const response = await axios.post(`${BASE_URL}/users`, {
-    name,
-    username,
-    email,
-    password,
-    role,
-    hospitalName,
-  });
-  return response.data;
+  try {
+    const response = await axios.post(getApiUrl('/auth/users'), {
+      name,
+      username,
+      email,
+      password,
+      role,
+      hospitalName,
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Registration error:', error.response?.data || error.message);
+    throw error.response?.data || { message: 'Registration failed' };
+  }
 };
   
 // Fetch resource for a given hospital professional by username
 export const fetchResource = async (username) => {
-  const response = await axios.get(`http://127.0.0.1:8003/resources/username/${username}`);
-  // console
-  console.log("response.data: ", response.data);
-  return response.data;
-
+  try {
+    const response = await axios.get(getApiUrl(`/resources/username/${username}`));
+    console.log("response.data: ", response.data);
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching resource:', error.response?.data || error.message);
+    throw error.response?.data || { message: 'Failed to fetch resource' };
+  }
 };
-
-

@@ -1,13 +1,30 @@
 // services/resource.js
 import axios from "axios";
+import { getApiUrl } from '../utils/api';
 
-const BASE_URL = "http://127.0.0.1:8003"; // Match your FastAPI host
+export const getAllResources = async () => {
+  try {
+    return await axios.get(getApiUrl('/resources'));
+  } catch (error) {
+    console.error('Error fetching all resources:', error.response?.data || error.message);
+    throw error.response?.data || { message: 'Failed to fetch resources' };
+  }
+};
 
-export const getAllResources = () => axios.get(`${BASE_URL}/resources`);
+export const updateResource = async (id, data) => {
+  try {
+    return await axios.patch(getApiUrl(`/resources/${id}`), data);
+  } catch (error) {
+    console.error('Error updating resource:', error.response?.data || error.message);
+    throw error.response?.data || { message: 'Failed to update resource' };
+  }
+};
 
-export const updateResource = (id, data) =>
-  axios.patch(`${BASE_URL}/resources/${id}`, data);
-
-export const createResource = (data) => {
-  return axios.post(`${BASE_URL}/resource`, data);
+export const createResource = async (data) => {
+  try {
+    return await axios.post(getApiUrl('/resources'), data);
+  } catch (error) {
+    console.error('Error creating resource:', error.response?.data || error.message);
+    throw error.response?.data || { message: 'Failed to create resource' };
+  }
 };
